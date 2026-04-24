@@ -1,0 +1,129 @@
+{
+  "solicitudes": [
+    {
+      "employeeId": "E001",
+      "area": "soporte",
+      "startDate": "2026-05-10",
+      "endDate": "2026-05-12"
+    },
+    {
+      "employeeId": "E002",
+      "area": "soporte",
+      "startDate": "2026-05-10",
+      "endDate": "2026-05-12"
+    },
+    {
+      "employeeId": "E003",
+      "area": "soporte",
+      "startDate": "2026-05-15",
+      "endDate": "2026-05-17"
+    },
+    {
+      "employeeId": "E004",
+      "area": "soporte",
+      "startDate": "2026-05-20",
+      "endDate": "2026-05-22"
+    },
+    {
+      "employeeId": "E005",
+      "area": "ventas",
+      "startDate": "2026-05-12",
+      "endDate": "2026-05-14"
+    },
+    {
+      "employeeId": "E006",
+      "area": "ventas",
+      "startDate": "2026-05-18",
+      "endDate": "2026-05-20"
+    },
+    {
+      "employeeId": "E007",
+      "area": "soporte",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-05"
+    },
+    {
+      "employeeId": "E008",
+      "area": "soporte",
+      "startDate": "2026-06-10",
+      "endDate": "2026-06-12"
+    },
+    {
+      "employeeId": "E009",
+      "area": "soporte",
+      "startDate": "2026-06-15",
+      "endDate": "2026-06-10"
+    },
+    {
+      "employeeId": "E010",
+      "area": "soporte",
+      "startDate": "2026-07-01",
+      "endDate": "2026-07-07"
+    },
+    {
+      "employeeId": "E011",
+      "area": "ventas",
+      "startDate": "2026-07-15",
+      "endDate": "2026-07-17"
+    },
+    {
+      "employeeId": "E012",
+      "area": "soporte",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-03"
+    },
+    {
+      "employeeId": "E013",
+      "area": "soporte",
+      "startDate": "2026-08-10",
+      "endDate": "2026-08-12"
+    },
+    {
+      "employeeId": "E014",
+      "area": "soporte",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-03"
+    },
+    {
+      "employeeId": "E015",
+      "area": "soporte",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-03"
+    },
+    {
+      "employeeId": "E016",
+      "area": "soporte",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-03"
+    },
+    {
+      "employeeId": "E017",
+      "area": "ventas",
+      "startDate": "2026-09-05",
+      "endDate": "2026-09-07"
+    },
+    {
+      "employeeId": "E018",
+      "area": "ventas",
+      "startDate": "2026-09-05",
+      "endDate": "2026-09-07"
+    }
+  ],
+  "simulaciones": [
+    {
+      "iterations": 2,
+      "areas": "soporte",
+      "employeesPerArea": 3
+    },
+    {
+      "iterations": 3,
+      "areas": "soporte,ventas",
+      "employeesPerArea": 2
+    },
+    {
+      "iterations": 5,
+      "areas": "soporte,ventas",
+      "employeesPerArea": 5
+    }
+  ]
+}

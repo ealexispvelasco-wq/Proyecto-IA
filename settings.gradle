@@ -1,0 +1,2 @@
+rootProject.name = 'vacations-platform'
+include 'gateway-service', 'agent-platform'

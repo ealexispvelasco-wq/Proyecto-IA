@@ -1,0 +1,40 @@
+plugins {
+  id 'org.springframework.boot' version '3.0.0'
+  id 'io.spring.dependency-management' version '1.1.0'
+  id 'java'
+}
+
+group = 'com.company.vacations'
+version = '0.1.0'
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'org.springframework.boot:spring-boot-starter-web'
+  implementation project(':agent-platform')
+  // Swagger/OpenAPI UI
+  implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+  // Basic security for demo
+  implementation 'org.springframework.boot:spring-boot-starter-security'
+  // Testing dependencies
+  testImplementation 'org.springframework.boot:spring-boot-starter-test'
+  testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.3'
+  testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.3'
+  // Mocking framework for unit tests
+  testImplementation 'org.mockito:mockito-core:5.3.0'
+  testImplementation 'org.mockito:mockito-junit-jupiter:5.3.0'
+}
+ 
+test {
+  useJUnitPlatform()
+}
+
+// Use Java 17 compatibility without requiring Gradle toolchains
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+bootJar {
+  archiveFileName = 'gateway-service-0.1.0.jar'
+}

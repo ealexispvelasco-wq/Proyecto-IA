@@ -1,0 +1,43 @@
+name: Finalize PR Demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  finalize-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - name: Derive repo info
+        id: vars
+        run: |
+          echo "REPO_OWNER=${GITHUB_REPOSITORY%%/*}" >> $GITHUB_ENV
+          BR=$(echo ${GITHUB_REPOSITORY} | cut -d '/' -f 2)
+          echo "REPO_NAME=$BR" >> $GITHUB_ENV
+          echo "BASE_BRANCH=main" >> $GITHUB_ENV
+      - name: Prepare scripts
+        run: |
+          chmod +x scripts/close_pr.sh
+          chmod +x scripts/close_and_create_pr.sh
+      - name: Create final PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_OWNER: ${{ env.REPO_OWNER }}
+          REPO_NAME: ${{ env.REPO_NAME }}
+          HEAD_BRANCH: "feature/agent-demo-pr"
+          BASE_BRANCH: "main"
+        run: |
+          bash scripts/close_and_create_pr.sh

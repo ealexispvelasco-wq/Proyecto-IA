@@ -1,0 +1,1243 @@
+{
+  "info": {
+    "name": "Plataforma Multi-Agente - Vacaciones",
+    "description": "Colección de requests para probar todos los endpoints de la Plataforma de Gestión de Vacaciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "employee",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "password",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "password",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "employee",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "UC01 - POST Vacaciones - Aprobación Directa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contains approved', function() {",
+              "    pm.expect(pm.response.text()).to.include('approved');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": \"E001\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-06-10\",\n    \"endDate\": \"2026-06-12\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Solicitud de vacaciones directa que debería ser aprobada"
+      }
+    },
+    {
+      "name": "UC01 - POST Vacaciones - Rechazo por Fechas Inválidas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response indicates invalid dates', function() {",
+              "    var response = pm.response.text().toLowerCase();",
+              "    pm.expect(response).to.include('end date');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": \"E002\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-06-15\",\n    \"endDate\": \"2026-06-10\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Solicitud con fecha de fin anterior a fecha de inicio"
+      }
+    },
+    {
+      "name": "UC01 - POST Vacaciones - Conflicto de Cobertura",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": \"E003\",\n    \"area\": \"ventas\",\n    \"startDate\": \"2026-07-01\",\n    \"endDate\": \"2026-07-03\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Solicitud que podría generar conflicto de cobertura"
+      }
+    },
+    {
+      "name": "UC01 - POST Vacaciones - Aprobación con Alternativa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": \"E004\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-08-05\",\n    \"endDate\": \"2026-08-07\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Solicitud que se aprueba con fechas alternativas"
+      }
+    },
+    {
+      "name": "UC01 - POST Vacaciones - Múltiples Empleados Mismo Período",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": \"E005\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-09-10\",\n    \"endDate\": \"2026-09-12\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Primer empleado de varias solicitudes en el mismo período"
+      }
+    },
+    {
+      "name": "UC02 - GET Historial Completo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/history",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "history"]
+        },
+        "description": "Obtener historial completo de solicitudes"
+      }
+    },
+    {
+      "name": "UC02 - GET Historial por Empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/history?employeeId=E001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "history"],
+          "query": [
+            {
+              "key": "employeeId",
+              "value": "E001"
+            }
+          ]
+        },
+        "description": "Filtrar historial por ID de empleado"
+      }
+    },
+    {
+      "name": "UC02 - GET Historial por Área",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/history?area=soporte",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "history"],
+          "query": [
+            {
+              "key": "area",
+              "value": "soporte"
+            }
+          ]
+        },
+        "description": "Filtrar historial por área"
+      }
+    },
+    {
+      "name": "UC02 - GET Historial por Estado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/history?status=APPROVED",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "history"],
+          "query": [
+            {
+              "key": "status",
+              "value": "APPROVED"
+            }
+          ]
+        },
+        "description": "Filtrar historial por estado (APPROVED, REJECTED, CONFLICT)"
+      }
+    },
+    {
+      "name": "UC03 - GET Estadísticas por Área - Soporte",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has area field', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('area');",
+              "    pm.expect(jsonData.area).to.equal('soporte');",
+              "});",
+              "",
+              "pm.test('Response has stats fields', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('total');",
+              "    pm.expect(jsonData).to.have.property('approved');",
+              "    pm.expect(jsonData).to.have.property('rejected');",
+              "    pm.expect(jsonData).to.have.property('conflicts');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/stats/area/soporte",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "stats", "area", "soporte"]
+        },
+        "description": "Estadísticas del área de soporte"
+      }
+    },
+    {
+      "name": "UC03 - GET Estadísticas por Área - Ventas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/stats/area/ventas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "stats", "area", "ventas"]
+        },
+        "description": "Estadísticas del área de ventas"
+      }
+    },
+    {
+      "name": "UC03 - GET Estadísticas por Empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has employeeId field', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('employeeId');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/stats/employee/E001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "stats", "employee", "E001"]
+        },
+        "description": "Estadísticas de un empleado específico"
+      }
+    },
+    {
+      "name": "UC04 - GET Simulación - Pequeña",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('Has simulation records', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.length).to.be.at.least(1);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/simulate?iterations=2&areas=soporte&employeesPerArea=3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "simulate"],
+          "query": [
+            {
+              "key": "iterations",
+              "value": "2"
+            },
+            {
+              "key": "areas",
+              "value": "soporte"
+            },
+            {
+              "key": "employeesPerArea",
+              "value": "3"
+            }
+          ]
+        },
+        "description": "Simulación pequeña: 2 iteraciones, 1 área, 3 empleados"
+      }
+    },
+    {
+      "name": "UC04 - GET Simulación - Múltiples Áreas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/simulate?iterations=3&areas=soporte,ventas&employeesPerArea=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "simulate"],
+          "query": [
+            {
+              "key": "iterations",
+              "value": "3"
+            },
+            {
+              "key": "areas",
+              "value": "soporte,ventas"
+            },
+            {
+              "key": "employeesPerArea",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "Simulación con múltiples áreas: 3 iteraciones, 2 áreas, 2 empleados"
+      }
+    },
+    {
+      "name": "UC04 - GET Simulación - Grande",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Has many records', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.length).to.be.at.least(10);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/simulate?iterations=5&areas=soporte,ventas&employeesPerArea=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "simulate"],
+          "query": [
+            {
+              "key": "iterations",
+              "value": "5"
+            },
+            {
+              "key": "areas",
+              "value": "soporte,ventas"
+            },
+            {
+              "key": "employeesPerArea",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Simulación grande: 5 iteraciones, 2 áreas, 5 empleados (50 registros)"
+      }
+    },
+    {
+      "name": "GET Métricas del Sistema",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has metrics fields', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('totalRequests');",
+              "    pm.expect(jsonData).to.have.property('approved');",
+              "    pm.expect(jsonData).to.have.property('rejected');",
+              "    pm.expect(jsonData).to.have.property('conflicts');",
+              "    pm.expect(jsonData).to.have.property('averageProcessingMs');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations/metrics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations", "metrics"]
+        },
+        "description": "Obtener métricas del sistema"
+      }
+    },
+    {
+      "name": "GET Información de la API",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contains API info', function() {",
+              "    pm.expect(pm.response.text()).to.include('VACATIONS API');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "password",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "employee",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vacations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["vacations"]
+        },
+        "description": "Obtener información general de la API"
+      }
+    },
+    {
+      "name": "Escenario Completo - Flujo de Prueba",
+      "item": [
+        {
+          "name": "Paso 1: Solicitar Vacaciones E010",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Solicitud aprobada', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.text()).to.include('approved');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"employeeId\": \"E010\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-10-01\",\n    \"endDate\": \"2026-10-03\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vacations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations"]
+            }
+          }
+        },
+        {
+          "name": "Paso 2: Solicitar Vacaciones E011",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Solicitud procesada', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"employeeId\": \"E011\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-10-01\",\n    \"endDate\": \"2026-10-03\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vacations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations"]
+            }
+          }
+        },
+        {
+          "name": "Paso 3: Solicitar Vacaciones E012",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Solicitud procesada', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"employeeId\": \"E012\",\n    \"area\": \"soporte\",\n    \"startDate\": \"2026-10-01\",\n    \"endDate\": \"2026-10-03\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vacations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations"]
+            }
+          }
+        },
+        {
+          "name": "Paso 4: Ver Historial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Historial obtenido', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vacations/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations", "history"]
+            }
+          }
+        },
+        {
+          "name": "Paso 5: Ver Estadísticas por Área",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Estadísticas obtenidas', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vacations/stats/area/soporte",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations", "stats", "area", "soporte"]
+            }
+          }
+        },
+        {
+          "name": "Paso 6: Ver Métricas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Métricas obtenidas', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "employee",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vacations/metrics",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["vacations", "metrics"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+# ============================================================================
+# Git Ignore - Plataforma Multi-Agente para Gestión de Vacaciones
+# ============================================================================
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea/workspace.xml
+.vscode/
+
+# Gradle - Build outputs
+.gradle/
+build/
+gradle/wrapper/dists/
+
+# IDE specific
+.project
+.classpath
+.settings/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+local.properties
+application-local.properties
+
+# Test outputs
+hs_err_pid*
+jvm_crash_logs*
+
+# Coverage reports
+coverage/
+*.coverage
+*.lcov
+
+# OS specific
+\#*
+.DS_Store
+Thumbs.db
+
+# ============================================================================
+# KEEP PROJECT FILES - Explicitly unignore important files
+# ============================================================================
+
+# Source code directories
+!agent-platform/
+!gateway-service/
+
+# Build configuration
+!build.gradle
+!settings.gradle
+!gradle/wrapper/gradle-wrapper.properties
+
+# Gradle wrapper scripts
+!gradlew
+!gradlew.bat
+
+# Documentation
+!README.md
+!PR_BODY.md
+!docs/
+
+# Scripts
+!scripts/
+
+# GitHub workflows
+!.github/
+
+# ============================================================================
+# EXAMPLES OF WHAT TO ADD IF NEEDED
+# ============================================================================
+# If you add database:
+# /db/*.sql
+# /db/local/*
+# !/db/init.sql
+
+# If you add Docker:
+# Dockerfile
+# docker-compose.yml
+# .dockerignore
+
+# If you add Terraform:
+# *.tfstate
+# *.tfplan
+# .terraform/

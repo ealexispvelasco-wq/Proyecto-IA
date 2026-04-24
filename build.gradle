@@ -1,0 +1,6 @@
+// Gradle settings for multi-module project
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}

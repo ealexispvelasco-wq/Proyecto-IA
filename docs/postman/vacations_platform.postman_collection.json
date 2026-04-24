@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Vacations Platform API",
+    "description": "Postman collection for the agentic vacations platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Post Vacation",
+      "request": {
+        "method": "POST",
+        "header": [ {"key": "Content-Type", "value": "application/json"} ],
+        "body": { "mode": "raw", "raw": "{ \"employeeId\": \"E1\", \"area\": \"soporte\", \"startDate\": \"2026-05-10\", \"endDate\": \"2026-05-12\" }" },
+        "url": { "raw": "{{baseUrl}}/vacations", "host": ["{{baseUrl}}"], "path": ["vacations"]}
+      },
+      "response": []
+    },
+    {
+      "name": "Get History",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/vacations/history", "host": ["{{baseUrl}}"], "path": ["vacations","history"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/vacations/metrics", "host": ["{{baseUrl}}"], "path": ["vacations","metrics"] }
+      },
+      "response": []
+    }
+  ]
+}
